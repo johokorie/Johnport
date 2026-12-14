@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, FileText, Minus, Plus } from 'lucide-react';
 import {
   AppRoute,
   ASSETS,
+  certifications,
   contactConfig,
   dataabout,
   faqs,
   introdata,
+  nonTechnicalSkills,
   services,
-  skills,
+  technicalSkills,
   worktimeline,
 } from '../data/repoContent';
 import { PortfolioGallery } from './PortfolioGallery';
@@ -21,6 +23,7 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   const [portraitError, setPortraitError] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [expandedRole, setExpandedRole] = useState<number | null>(0);
 
   return (
     <div className="max-w-[1120px] mx-auto px-6">
@@ -118,7 +121,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <p className="text-[15px] leading-[1.75] text-[var(--muted)] max-w-[56ch]">
               {dataabout.aboutme}
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
@@ -127,6 +130,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span>A little more about me</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
+
+              <a
+                href={ASSETS.cvPdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+              >
+                <FileText className="w-4 h-4" />
+                <span>View CV (PDF)</span>
+              </a>
             </div>
           </div>
 
@@ -155,42 +168,101 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        <div className="mt-16 pt-12 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
-          <div className="lg:col-span-4">
-            <p className="text-xs font-medium text-[var(--muted)]">04. My toolkit</p>
-            <h3 className="text-lg font-semibold text-[var(--foreground)] mt-1">
+        {/* Toolkit from CV */}
+        <div className="mt-16 pt-12 border-t border-[var(--line)] space-y-8">
+          <div>
+            <p className="text-xs font-medium text-[var(--muted)]">04. Skills &amp; Certifications</p>
+            <h3 className="text-xl font-semibold text-[var(--foreground)] mt-1">
               Ideas into interfaces
             </h3>
           </div>
-          <p className="lg:col-span-8 font-mono text-xs md:text-sm leading-[2] text-[var(--muted)]">
-            {skills.map((s) => s.name).join(' · ')}
-          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
+            <span className="lg:col-span-3 text-xs font-medium text-[var(--foreground)]">
+              Technical Skills
+            </span>
+            <p className="lg:col-span-9 font-mono text-xs md:text-sm leading-[2] text-[var(--muted)]">
+              {technicalSkills.join(' · ')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline pt-6 border-t border-[var(--line)]">
+            <span className="lg:col-span-3 text-xs font-medium text-[var(--foreground)]">
+              Non-Technical Skills
+            </span>
+            <p className="lg:col-span-9 text-sm leading-[1.9] text-[var(--muted)]">
+              {nonTechnicalSkills.join(' · ')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline pt-6 border-t border-[var(--line)]">
+            <span className="lg:col-span-3 text-xs font-medium text-[var(--foreground)]">
+              Certifications
+            </span>
+            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {certifications.map((cert) => (
+                <div key={`${cert.issuer}-${cert.title}`} className="space-y-1">
+                  <p className="text-sm font-medium text-[var(--foreground)]">{cert.title}</p>
+                  <p className="text-xs text-[var(--muted)]">
+                    {cert.issuer} · <span className="font-mono">{cert.issued}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Work History */}
+      {/* Work History from CV */}
       <section className="py-16 md:py-24 border-b border-[var(--line)]">
         <SectionHeading
           eyebrow="05. Past work"
           title="My work history"
-          description="Building for the web, contributing to open source, and solving problems along the way."
+          description="Experience across AI automation, SEO & growth engineering, frontend mentorship, and open-source development."
         />
 
         <div className="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
-          {worktimeline.map((job) => (
-            <div
-              key={`${job.where}-${job.date}`}
-              className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
-            >
-              <div className="sm:col-span-5 font-medium text-base text-[var(--foreground)]">
-                {job.where}
+          {worktimeline.map((job, idx) => {
+            const isExpanded = expandedRole === idx;
+            return (
+              <div key={`${job.where}-${job.date}`} className="py-5">
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => setExpandedRole(isExpanded ? null : idx)}
+                  className="w-full grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline text-left cursor-pointer group"
+                >
+                  <div className="sm:col-span-4 font-medium text-base text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                    {job.jobtitle}
+                  </div>
+                  <div className="sm:col-span-4 text-sm text-[var(--muted)]">
+                    {job.where}, {job.location}
+                  </div>
+                  <div className="sm:col-span-4 flex items-center justify-between sm:justify-end gap-3 font-mono text-xs text-[var(--muted)]">
+                    <span>{job.date}</span>
+                    {isExpanded ? (
+                      <Minus className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    ) : (
+                      <Plus className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" />
+                    )}
+                  </div>
+                </button>
+
+                {isExpanded && (
+                  <ul className="mt-4 space-y-2 pl-0 sm:pl-4 text-sm leading-relaxed text-[var(--muted)] max-w-[72ch]">
+                    {job.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5">
+                        <span className="text-[var(--accent)] font-mono text-xs mt-1" aria-hidden="true">
+                          —
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <div className="sm:col-span-5 text-sm text-[var(--muted)]">{job.jobtitle}</div>
-              <div className="sm:col-span-2 sm:text-right font-mono text-xs text-[var(--muted)]">
-                {job.date}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -10,7 +10,15 @@ export type AppRoute =
 export interface WorkTimelineItem {
   jobtitle: string;
   where: string;
+  location: string;
   date: string;
+  highlights: string[];
+}
+
+export interface CertificationItem {
+  issuer: string;
+  title: string;
+  issued: string;
 }
 
 export interface PortfolioProjectItem {
@@ -65,7 +73,7 @@ export const dataabout = {
   headlineLine1: 'Curious by nature.',
   headlineLine2: 'Developer by craft.',
   aboutme:
-    'My name is John, I am a Frontend developer that is proficient in building responsive web applications  that marry seamless functionality with striking design. In all of my endeavour, I am so committed in delivering engaging user experiences that satisfy the users that I build for.',
+    'My name is John, I am a Frontend developer that is proficient in building responsive web applications that marry seamless functionality with striking design. In all of my endeavour, I am so committed in delivering engaging user experiences that satisfy the users that I build for.',
 };
 
 export const services = [
@@ -76,51 +84,152 @@ export const services = [
   'SEO & digital marketing',
 ];
 
-export const skills = [
-  { name: 'JavaScript' },
-  { name: 'React' },
-  { name: 'Git' },
-  { name: 'Bash' },
-  { name: 'Next.js' },
-  { name: 'HTML' },
-  { name: 'CSS' },
-  { name: 'Material UI' },
-  { name: 'Shell' },
-  { name: 'Design Thinking' },
-  { name: 'Agile Scrum' },
-  { name: 'SEO/SEM' },
-  { name: 'Digital Marketing' },
-  { name: 'Netlify' },
-  { name: 'GCP' },
+export const technicalSkills = [
+  'JavaScript',
+  'HTML',
+  'CSS',
+  'React.js',
+  'Next.js',
+  'Styled-components',
+  'Material UI',
+  'Git',
+  'Shell',
+  'Linux',
+  'Docker',
+  'GitHub',
+  'Webflow',
+  'WordPress',
+  'SEO/SEM',
+  'AI Automation',
+  'Adobe Photoshop',
+  'Figma',
+  'Google Search Console',
+  'Google Analytics',
+];
+
+export const nonTechnicalSkills = [
+  'Communication',
+  'Collaboration and Teamwork',
+  'Leadership',
+  'Time Management and Organization',
+  'Problem-Solving',
+  'Empathy',
+  'Design Thinking',
+  'Agile',
+  'Digital Marketing',
+];
+
+export const interests = [
+  'Open-Source Software',
+  'Community Volunteering',
+  'Football',
+  'Table Tennis',
+  'Traveling',
+];
+
+export const skills = technicalSkills.map((name) => ({ name }));
+
+export const certifications: CertificationItem[] = [
+  {
+    issuer: 'Andela',
+    title: 'React Frontend Development',
+    issued: 'Issued October 2024',
+  },
+  {
+    issuer: 'Meta',
+    title: 'Frontend Development',
+    issued: 'Issued July 2022',
+  },
+  {
+    issuer: 'Google Digital Garage',
+    title: 'Digital Marketing',
+    issued: 'Issued May 2021',
+  },
 ];
 
 export const worktimeline: WorkTimelineItem[] = [
   {
-    jobtitle: 'Opensource Contributor',
-    where: 'Resume Matcher',
-    date: 'Present',
+    jobtitle: 'AI Automation Specialist (Contract)',
+    where: 'Pentos AG',
+    location: 'Germany',
+    date: 'October 2026 – November 2026',
+    highlights: [
+      'Built a self-updating knowledge base used by the IT support AI agent, reducing tickets and saving the IT team time.',
+      'Built a phishing email analyzer that catches business email compromise (BEC) mails and helps the IT team analyze further.',
+    ],
   },
   {
-    jobtitle: 'Frontend Engineer',
+    jobtitle: 'Digital Marketer / SEO Specialist',
+    where: 'KP Visa & Travels',
+    location: 'Enugu',
+    date: 'March 2025 – October 2025',
+    highlights: [
+      'Improved on-page SEO, content strategy, and keyword optimization, leading to a 70% increase in organic traffic and a 15% boost in CTR within 4 months.',
+      'Set up and automated lead capture, SEO-optimized content generation, and publishing systems using n8n and Make, reducing manual input by 75%.',
+      'Used Google Analytics and Search Console for performance tracking to produce actionable insights informing marketing strategy and budget allocation.',
+      'Developed and executed email marketing strategies and data-driven campaigns across SEO, SEM, content, and social media to drive bookings and client retention.',
+    ],
+  },
+  {
+    jobtitle: 'Front-End Mentor',
     where: 'Genesys Tech Hub',
-    date: '2023',
+    location: 'Enugu',
+    date: 'September 2023 – Present',
+    highlights: [
+      'Mentored a team of four junior developers, providing guidance on HTML, CSS, JavaScript, and React.',
+      'Conducted weekly code reviews, offering constructive feedback and identifying areas for improvement.',
+      'Organized team workshops on advanced front-end topics including accessibility, performance optimization, and state management.',
+      'Successfully mentored all four mentees through their first front-end development project, resulting in a fullstack Music Web App.',
+    ],
+  },
+  {
+    jobtitle: 'Frontend Engineer (Freelance)',
+    where: 'Moodscape Studio',
+    location: 'Lagos',
+    date: 'July 2024 – September 2024',
+    highlights: [
+      'Implemented state management and data flow logic for the Moodscape web app using Zustand and React Query.',
+      'Implemented authentication and authorization for all user types Moodscape serves.',
+    ],
+  },
+  {
+    jobtitle: 'Frontend Engineer (Intern)',
+    where: 'Genesys Tech Hub',
+    location: 'Enugu',
+    date: 'November 2022 – August 2023',
+    highlights: [
+      'Developed and implemented user interfaces for web applications using React.js and translated designs and wireframes into responsive, high-performance code.',
+      'Collaborated with designers, product managers, and backend developers to integrate frontend components with server-side logic.',
+      'Performed code reviews, debugged technical issues, and wrote clean, well-documented code following established engineering standards.',
+    ],
   },
   {
     jobtitle: 'Dev-guild Contributor',
-    where: 'Bankless DAO',
-    date: '2022',
+    where: 'BanklessDAO',
+    location: 'USA',
+    date: 'November 2021 – August 2022',
+    highlights: [
+      'Facilitated the DEV-FIRST-QUEST program geared towards onboarding new developers into the engineering team of the DAO.',
+      'Supported more than 20 developers and OSS contributors to make their first open-source contribution.',
+    ],
   },
   {
     jobtitle: 'IT Support',
-    where: 'Evergreen School',
-    date: '2021',
+    where: 'Evergreen Schools',
+    location: 'Enugu',
+    date: 'August 2020 – January 2021',
+    highlights: [
+      'Offered daily operations and system support to personnel while verifying hardware and software components.',
+      'Installed and configured computer hardware, software systems, networks, printers, and scanners, and executed scheduled maintenance upgrades.',
+    ],
   },
 ];
 
 export const ASSETS = {
   portrait: '/src/assets/images/JOHN.png',
-  greencompassion: '/src/assets/images/project_greencompassion_1797068068547.jpg',
-  algotore: '/src/assets/images/project_algotore_1797068069094.jpg',
+  greencompassion: '/src/assets/images/greencompassion_snapshot.png',
+  algotore: '/src/assets/images/algotore_snapshot.png',
+  cvPdf: '/assets/aistudio/AMAECHI_JOHN_CV.docx_742243d5.pdf',
 };
 
 export const dataportfolio: PortfolioProjectItem[] = [
@@ -154,72 +263,29 @@ export const dataportfolio: PortfolioProjectItem[] = [
   },
 ];
 
-export const stripItems: StripHighlightItem[] = [
-  {
-    number: '01',
-    label: 'GreenCompassion',
-    imageUrl: ASSETS.greencompassion,
-    route: 'greencompassion',
-    toneClass: 'bg-[#9eb5a6] text-[#14261c]',
-  },
-  {
-    number: '02',
-    label: 'Algotore',
-    imageUrl: ASSETS.algotore,
-    route: 'algotore',
-    toneClass: 'bg-[#151514] text-[#f1f0ec]',
-  },
-  {
-    number: '03',
-    label: 'Frontend development',
-    text: 'Build. Learn. Repeat.',
-    route: 'about',
-    toneClass: 'bg-[#263b31] text-[#dce3d8]',
-  },
-  {
-    number: '04',
-    label: 'John Okorie',
-    imageUrl: ASSETS.portrait,
-    route: 'about',
-    toneClass: 'bg-[#151514] text-[#f1f0ec]',
-  },
-  {
-    number: '05',
-    label: 'Selected work',
-    text: 'Less, but better.',
-    route: 'project',
-    toneClass: 'bg-[#dad6cc] text-[#302f29]',
-  },
-  {
-    number: '06',
-    label: 'Let’s talk',
-    text: 'Your next idea, built.',
-    route: 'contact',
-    toneClass: 'bg-[#ccc3aa] text-[#343229]',
-  },
-];
-
 export const faqs: FaqEntry[] = [
   {
     q: 'What do you do?',
-    a: 'I build responsive web applications, combining functionality with thoughtful design and engaging user experiences.',
+    a: 'I build responsive web applications, AI automation workflows, and SEO-driven digital experiences combining functionality with thoughtful design.',
   },
   {
     q: 'Which technologies do you use?',
-    a: 'My toolkit includes JavaScript, React, Next.js, HTML, CSS, and Material UI, with Git, Bash, Netlify, and GCP supporting my workflow.',
+    a: 'My toolkit includes JavaScript, React.js, Next.js, HTML, CSS, Styled-components, Material UI, Zustand, React Query, Git, Linux, Docker, Webflow, WordPress, n8n, and Make.',
   },
   {
     q: 'How can we start a project?',
     a: 'Send me a message with your idea, the goals of the project, and any useful context. We can take the conversation from there.',
   },
   {
-    q: 'Do you contribute to open source?',
-    a: 'Yes. My experience includes contributing to Resume Matcher and the Bankless DAO dev guild.',
+    q: 'Do you contribute to open source and mentor developers?',
+    a: 'Yes. I mentor frontend developers at Genesys Tech Hub and previously facilitated developer onboarding at BanklessDAO.',
   },
 ];
 
 export const contactConfig = {
   YOUR_EMAIL: 'ameachijohn01@gmail.com',
+  PHONE: '+2348153973831',
+  LOCATION: 'Enugu, Nigeria',
   description: 'Looking forward to hearing from you!',
 };
 

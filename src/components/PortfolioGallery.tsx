@@ -62,7 +62,7 @@ export function PortfolioGallery({ onNavigate }: PortfolioGalleryProps) {
                   onError={() =>
                     setFailedImages((prev) => ({ ...prev, [project.id]: true }))
                   }
-                  className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center p-8 text-center">

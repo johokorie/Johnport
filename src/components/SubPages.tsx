@@ -1,11 +1,15 @@
 import { FormEvent, useState } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
 import {
   AppRoute,
+  ASSETS,
+  certifications,
   contactConfig,
   dataabout,
   dataportfolio,
-  skills,
+  interests,
+  nonTechnicalSkills,
+  technicalSkills,
   worktimeline,
 } from '../data/repoContent';
 import { PageHeader } from './PageHeader';
@@ -103,12 +107,20 @@ export function AboutPage({ onNavigate }: SubPageProps) {
       <PageHeader title="About me" onBack={onNavigate} />
 
       <section aria-labelledby="bio-heading" className="grid grid-cols-1 md:grid-cols-12 gap-8">
-        <h2
-          id="bio-heading"
-          className="md:col-span-4 text-xl font-semibold text-[var(--foreground)]"
-        >
-          {dataabout.title}
-        </h2>
+        <div className="md:col-span-4 space-y-3">
+          <h2 id="bio-heading" className="text-xl font-semibold text-[var(--foreground)]">
+            {dataabout.title}
+          </h2>
+          <a
+            href={ASSETS.cvPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Download CV (PDF)</span>
+          </a>
+        </div>
         <p className="md:col-span-8 text-[15px] leading-[1.75] text-[var(--muted)] max-w-[60ch]">
           {dataabout.aboutme}
         </p>
@@ -122,19 +134,34 @@ export function AboutPage({ onNavigate }: SubPageProps) {
           id="work-heading"
           className="md:col-span-4 text-xl font-semibold text-[var(--foreground)]"
         >
-          Work Timeline
+          Work History
         </h2>
         <div className="md:col-span-8 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
           {worktimeline.map((job) => (
-            <div
-              key={`${job.where}-${job.date}`}
-              className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline text-sm"
-            >
-              <div className="sm:col-span-5 font-medium text-[var(--foreground)]">{job.jobtitle}</div>
-              <div className="sm:col-span-5 text-[var(--muted)]">{job.where}</div>
-              <div className="sm:col-span-2 sm:text-right font-mono text-xs text-[var(--muted)]">
-                {job.date}
+            <div key={`${job.where}-${job.date}`} className="py-6 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 className="text-base font-semibold text-[var(--foreground)]">
+                    {job.jobtitle}
+                  </h3>
+                  <p className="text-sm text-[var(--muted)]">
+                    {job.where}, {job.location}
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-[var(--muted)] whitespace-nowrap">
+                  {job.date}
+                </span>
               </div>
+              <ul className="space-y-1.5 text-sm leading-relaxed text-[var(--muted)]">
+                {job.highlights.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span className="text-[var(--accent)] font-mono text-xs mt-1" aria-hidden="true">
+                      —
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -148,18 +175,64 @@ export function AboutPage({ onNavigate }: SubPageProps) {
           id="skills-heading"
           className="md:col-span-4 text-xl font-semibold text-[var(--foreground)]"
         >
-          Skills
+          Skills &amp; Interests
         </h2>
-        <ul className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 p-0 m-0 list-none">
-          {skills.map(({ name }) => (
-            <li
-              key={name}
-              className="px-4 py-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm font-medium text-[var(--foreground)]"
+        <div className="md:col-span-8 space-y-8">
+          <div className="space-y-3">
+            <h3 className="text-xs font-medium text-[var(--muted)]">Technical Skills</h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-0 m-0 list-none">
+              {technicalSkills.map((skill) => (
+                <li
+                  key={skill}
+                  className="px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs md:text-sm font-medium text-[var(--foreground)]"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-2 pt-4 border-t border-[var(--line)]">
+            <h3 className="text-xs font-medium text-[var(--muted)]">Non-Technical Skills</h3>
+            <p className="text-sm leading-relaxed text-[var(--foreground)]">
+              {nonTechnicalSkills.join(' · ')}
+            </p>
+          </div>
+
+          <div className="space-y-2 pt-4 border-t border-[var(--line)]">
+            <h3 className="text-xs font-medium text-[var(--muted)]">Interests</h3>
+            <p className="text-sm leading-relaxed text-[var(--muted)]">{interests.join(' · ')}</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="certs-heading"
+        className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-12 border-t border-[var(--line)]"
+      >
+        <h2
+          id="certs-heading"
+          className="md:col-span-4 text-xl font-semibold text-[var(--foreground)]"
+        >
+          Certifications
+        </h2>
+        <div className="md:col-span-8 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+          {certifications.map((cert) => (
+            <div
+              key={`${cert.issuer}-${cert.title}`}
+              className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-sm"
             >
-              {name}
-            </li>
+              <div>
+                <span className="font-medium text-[var(--foreground)]">{cert.title}</span>
+                <span className="mx-2 text-[var(--muted)]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-[var(--muted)]">{cert.issuer}</span>
+              </div>
+              <span className="font-mono text-xs text-[var(--muted)]">{cert.issued}</span>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
     </div>
   );
@@ -242,15 +315,25 @@ export function ContactPage({ onNavigate }: SubPageProps) {
           <p className="text-sm text-[var(--muted)] leading-relaxed">
             {contactConfig.description}
           </p>
-          <address className="not-italic text-sm pt-2">
-            <span className="text-[var(--muted)] mr-2">Email:</span>
-            <a
-              href={`mailto:${contactConfig.YOUR_EMAIL}`}
-              className="font-mono text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
-            >
-              {contactConfig.YOUR_EMAIL}
-            </a>
-          </address>
+          <div className="space-y-2 pt-2 text-sm">
+            <address className="not-italic">
+              <span className="text-[var(--muted)] mr-2">Email:</span>
+              <a
+                href={`mailto:${contactConfig.YOUR_EMAIL}`}
+                className="font-mono text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
+              >
+                {contactConfig.YOUR_EMAIL}
+              </a>
+            </address>
+            <p className="text-[var(--muted)]">
+              <span className="mr-2">Phone:</span>
+              <span className="font-mono text-[var(--foreground)]">{contactConfig.PHONE}</span>
+            </p>
+            <p className="text-[var(--muted)]">
+              <span className="mr-2">Location:</span>
+              <span className="text-[var(--foreground)]">{contactConfig.LOCATION}</span>
+            </p>
+          </div>
         </section>
 
         <form onSubmit={handleSubmit} className="md:col-span-7 space-y-5" noValidate>
