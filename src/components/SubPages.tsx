@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, FileText, Loader2 } from 'lucide-react';
 import {
   AppRoute,
   ASSETS,
@@ -180,16 +180,9 @@ export function AboutPage({ onNavigate }: SubPageProps) {
         <div className="md:col-span-8 space-y-8">
           <div className="space-y-3">
             <h3 className="text-xs font-medium text-[var(--muted)]">Technical Skills</h3>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-0 m-0 list-none">
-              {technicalSkills.map((skill) => (
-                <li
-                  key={skill}
-                  className="px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs md:text-sm font-medium text-[var(--foreground)]"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
+            <p className="font-mono text-xs md:text-sm leading-[1.95] text-[var(--foreground)]">
+              {technicalSkills.join(' · ')}
+            </p>
           </div>
 
           <div className="space-y-2 pt-4 border-t border-[var(--line)]">
@@ -285,22 +278,95 @@ export function JournalPage({ onNavigate }: SubPageProps) {
   );
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function ContactPage({ onNavigate }: SubPageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorText, setErrorText] = useState('');
 
-  function handleSubmit(e: FormEvent) {
+  const mailtoFallback = `mailto:${contactConfig.YOUR_EMAIL}?subject=${encodeURIComponent(
+    name.trim() ? `Portfolio inquiry from ${name.trim()}` : 'Portfolio inquiry'
+  )}&body=${encodeURIComponent(
+    [
+      name.trim() ? `Name: ${name.trim()}` : '',
+      email.trim() ? `Email: ${email.trim()}` : '',
+      '',
+      message.trim(),
+    ]
+      .filter(Boolean)
+      .join('\n')
+  )}`;
+
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    if (status === 'submitting') return;
+
+    if (honeypot.trim()) {
+      setStatus('success');
+      return;
+    }
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setErrorText('Please fill in your name, email address, and message.');
       setStatus('error');
       return;
     }
-    setStatus('success');
-    setName('');
-    setEmail('');
-    setMessage('');
+
+    if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setErrorText('Please enter a valid email address.');
+      setStatus('error');
+      return;
+    }
+
+    setStatus('submitting');
+    setErrorText('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          _honey: honeypot,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        const serverMessage =
+          typeof data?.message === 'string' && data.message.trim()
+            ? data.message.trim()
+            : 'Your message could not be delivered right now.';
+        setErrorText(serverMessage);
+        setStatus('error');
+        return;
+      }
+
+      setStatus('success');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setErrorText('Unable to reach the contact service. Please try again or email me directly.');
+      setStatus('error');
+    }
   }
 
   return (
@@ -337,6 +403,17 @@ export function ContactPage({ onNavigate }: SubPageProps) {
         </section>
 
         <form onSubmit={handleSubmit} className="md:col-span-7 space-y-5" noValidate>
+          <input
+            type="text"
+            name="_honey"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-1.5">
               <label htmlFor="name" className="block text-xs font-medium text-[var(--foreground)]">
@@ -352,7 +429,8 @@ export function ContactPage({ onNavigate }: SubPageProps) {
                 maxLength={120}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+                disabled={status === 'submitting'}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] disabled:opacity-60"
               />
             </div>
 
@@ -370,7 +448,8 @@ export function ContactPage({ onNavigate }: SubPageProps) {
                 maxLength={254}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+                disabled={status === 'submitting'}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] disabled:opacity-60"
               />
             </div>
           </div>
@@ -388,22 +467,33 @@ export function ContactPage({ onNavigate }: SubPageProps) {
               maxLength={5000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] resize-y"
+              disabled={status === 'submitting'}
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] resize-y disabled:opacity-60"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-[var(--accent)] hover:opacity-90 rounded-lg transition-opacity cursor-pointer"
+            disabled={status === 'submitting'}
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-[var(--accent)] hover:opacity-90 rounded-lg transition-opacity cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            <span>Send message</span>
-            <ArrowUpRight className="w-4 h-4" />
+            {status === 'submitting' ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Sending…</span>
+              </>
+            ) : (
+              <>
+                <span>Send message</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </>
+            )}
           </button>
 
           <div aria-live="polite" aria-atomic="true">
             {status === 'success' && (
               <p className="p-4 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--foreground)]">
-                Thank you! Your message has been sent. Looking forward to reading it.
+                Thank you! Your message has been sent to {contactConfig.YOUR_EMAIL}.
               </p>
             )}
             {status === 'error' && (
@@ -411,12 +501,9 @@ export function ContactPage({ onNavigate }: SubPageProps) {
                 role="alert"
                 className="p-4 rounded-lg border border-[var(--accent)] bg-[var(--surface)] text-sm text-[var(--foreground)]"
               >
-                Your message could not be sent. Please try again or{' '}
-                <a
-                  href={`mailto:${contactConfig.YOUR_EMAIL}`}
-                  className="underline underline-offset-4"
-                >
-                  email me directly
+                {errorText || 'Your message could not be sent.'}{' '}
+                <a href={mailtoFallback} className="underline underline-offset-4">
+                  Send via your email app instead
                 </a>
                 .
               </p>

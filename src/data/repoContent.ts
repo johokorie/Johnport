@@ -39,16 +39,6 @@ export interface PortfolioProjectItem {
   imageAlt?: string;
 }
 
-export interface StripHighlightItem {
-  number: string;
-  label: string;
-  imageUrl?: string;
-  text?: string;
-  route: AppRoute;
-  anchor?: string;
-  toneClass: string;
-}
-
 export interface FaqEntry {
   q: string;
   a: string;
@@ -219,8 +209,11 @@ export const worktimeline: WorkTimelineItem[] = [
     location: 'Enugu',
     date: 'August 2020 – January 2021',
     highlights: [
-      'Offered daily operations and system support to personnel while verifying hardware and software components.',
-      'Installed and configured computer hardware, software systems, networks, printers, and scanners, and executed scheduled maintenance upgrades.',
+      'Delivered day-to-day technical and systems operations support to academic and administrative personnel, diagnosing and resolving hardware, operating system, and application issues promptly.',
+      'Verified functionality and reliability across desktop workstations, peripherals, and software components through routine diagnostics and hardware testing.',
+      'Installed and configured computer hardware, software systems, local area networks, shared printers, and scanners across school offices and computer labs.',
+      'Planned and executed scheduled preventive maintenance, system updates, and hardware/software upgrades to minimize classroom and administrative downtime.',
+      'Assisted staff with day-to-day software workflows, data backups, and basic troubleshooting while keeping hardware inventory and service logs up to date.',
     ],
   },
 ];

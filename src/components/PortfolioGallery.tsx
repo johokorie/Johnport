@@ -18,7 +18,7 @@ export function PortfolioGallery({ onNavigate }: PortfolioGalleryProps) {
   });
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <div
         role="tablist"
         aria-label="Filter projects"
@@ -47,12 +47,12 @@ export function PortfolioGallery({ onNavigate }: PortfolioGalleryProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
         {visibleProjects.map((project) => (
-          <article key={project.id} className="group flex flex-col gap-5">
+          <article key={project.id} className="group space-y-4">
             <button
               type="button"
               onClick={() => project.route && onNavigate(project.route)}
               aria-label={`View ${project.title} project`}
-              className="block w-full aspect-[4/3] rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-subtle)] cursor-pointer text-left"
+              className="block w-full aspect-[16/10] rounded-xl overflow-hidden bg-[var(--surface-subtle)] border border-[var(--line)] cursor-pointer text-left"
             >
               {!failedImages[project.id] && project.imageUrl ? (
                 <img
@@ -71,7 +71,7 @@ export function PortfolioGallery({ onNavigate }: PortfolioGalleryProps) {
               )}
             </button>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-4 text-xs text-[var(--muted)]">
                 <span>
                   {project.categoryLabel}
@@ -88,7 +88,7 @@ export function PortfolioGallery({ onNavigate }: PortfolioGalleryProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Visit site</span>
+                    <span>{project.liveUrl.replace(/^https?:\/\//, '')}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -99,12 +99,12 @@ export function PortfolioGallery({ onNavigate }: PortfolioGalleryProps) {
                 onClick={() => project.route && onNavigate(project.route)}
                 className="text-left block cursor-pointer"
               >
-                <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
                   {project.title}
                 </h3>
               </button>
 
-              <p className="text-sm leading-relaxed text-[var(--muted)] max-w-[54ch]">
+              <p className="text-sm leading-relaxed text-[var(--muted)] max-w-[52ch]">
                 {project.description}
               </p>
             </div>

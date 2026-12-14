@@ -4,9 +4,9 @@ import {
   AppRoute,
   ASSETS,
   certifications,
-  contactConfig,
   dataabout,
   faqs,
+  interests,
   introdata,
   nonTechnicalSkills,
   services,
@@ -26,77 +26,85 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [expandedRole, setExpandedRole] = useState<number | null>(0);
 
   return (
-    <div className="max-w-[1120px] mx-auto px-6">
+    <div className="max-w-[1120px] mx-auto px-6 py-16 md:py-24 space-y-24 md:space-y-32">
       {/* Hero */}
-      <section className="py-16 md:py-24 border-b border-[var(--line)]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between gap-10 py-1">
-            <div className="space-y-6">
-              <p className="text-xs md:text-sm font-medium text-[var(--muted)]">
-                <span>{introdata.roleLine}</span>
-                <span className="mx-2 text-[var(--line)]" aria-hidden="true">
-                  /
-                </span>
-                <span>{introdata.traitsLine}</span>
-              </p>
+      <section aria-label="Introduction" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-7 space-y-6">
+          <p className="text-xs md:text-sm font-medium text-[var(--muted)]">
+            <span>{introdata.roleLine}</span>
+            <span className="mx-2 text-[var(--line)]" aria-hidden="true">
+              ·
+            </span>
+            <span>{introdata.traitsLine}</span>
+          </p>
 
-              <h1
-                className="font-semibold tracking-tight text-[var(--foreground)] leading-[1.08]"
-                style={{
-                  fontSize: 'clamp(2.25rem, 4.2vw, 3.6rem)',
-                  textWrap: 'balance',
-                }}
-              >
-                {dataabout.headlineLine1} {dataabout.headlineLine2}
-              </h1>
+          <h1
+            className="font-semibold tracking-tight text-[var(--foreground)] leading-[1.08]"
+            style={{
+              fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)',
+              textWrap: 'balance',
+            }}
+          >
+            {dataabout.headlineLine1}
+            <br />
+            {dataabout.headlineLine2}
+          </h1>
 
-              <p className="text-base md:text-lg leading-relaxed text-[var(--muted)] max-w-[50ch]">
-                {introdata.description}
-              </p>
-            </div>
+          <p className="text-base md:text-lg leading-relaxed text-[var(--muted)] max-w-[52ch]">
+            {dataabout.aboutme}
+          </p>
 
-            <div className="flex flex-wrap items-center gap-6">
-              <a
-                href="#selected-work"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[var(--accent)] hover:opacity-90 rounded-lg transition-opacity whitespace-nowrap shrink-0"
-              >
-                <span>Selected work</span>
-                <ArrowDownRight className="w-4 h-4" />
-              </a>
+          <div className="flex flex-wrap items-center gap-5 pt-2">
+            <a
+              href="#selected-work"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[var(--accent)] hover:opacity-90 rounded-lg transition-opacity whitespace-nowrap shrink-0"
+            >
+              <span>Selected work</span>
+              <ArrowDownRight className="w-4 h-4" />
+            </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>More about me</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <span>More about me</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+
+            <a
+              href={ASSETS.cvPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors whitespace-nowrap shrink-0"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View CV</span>
+            </a>
           </div>
+        </div>
 
-          <div className="lg:col-span-5">
-            <div className="h-full min-h-[300px] lg:min-h-[380px] rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-subtle)]">
-              {!portraitError ? (
-                <img
-                  src={ASSETS.portrait}
-                  alt="Portrait of John Okorie"
-                  referrerPolicy="no-referrer"
-                  onError={() => setPortraitError(true)}
-                  className="w-full h-full object-cover object-top"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center p-8 text-sm text-[var(--muted)]">
-                  John Okorie
-                </div>
-              )}
-            </div>
+        <div className="lg:col-span-5">
+          <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[var(--surface-subtle)] border border-[var(--line)]">
+            {!portraitError ? (
+              <img
+                src={ASSETS.portrait}
+                alt="Portrait of John Okorie"
+                referrerPolicy="no-referrer"
+                onError={() => setPortraitError(true)}
+                className="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-8 text-sm text-[var(--muted)]">
+                JOHN OKORIE
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Selected Work */}
-      <section id="selected-work" className="py-16 md:py-24 border-b border-[var(--line)]">
+      <section id="selected-work" className="pt-16 md:pt-20 border-t border-[var(--line)]">
         <SectionHeading
           eyebrow="01. Best work"
           title="Selected work"
@@ -107,44 +115,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <PortfolioGallery onNavigate={onNavigate} />
       </section>
 
-      {/* About & Capabilities */}
-      <section id="about-me" className="py-16 md:py-24 border-b border-[var(--line)]">
+      {/* About, Services & Skills */}
+      <section id="about-me" className="pt-16 md:pt-20 border-t border-[var(--line)]">
+        <SectionHeading
+          eyebrow="02. About me"
+          title="Built for the web"
+          description={introdata.description}
+          route="about"
+          label="Full resume"
+          onNavigate={onNavigate}
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-medium text-[var(--muted)]">02. About me</p>
-            <h2
-              className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--foreground)]"
-              style={{ textWrap: 'balance' }}
-            >
-              Built for the web
-            </h2>
-            <p className="text-[15px] leading-[1.75] text-[var(--muted)] max-w-[56ch]">
-              {dataabout.aboutme}
-            </p>
-            <div className="pt-2 flex flex-wrap items-center gap-6">
-              <button
-                type="button"
-                onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                <span>A little more about me</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-
-              <a
-                href={ASSETS.cvPdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-              >
-                <FileText className="w-4 h-4" />
-                <span>View CV (PDF)</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-medium text-[var(--muted)]">03. What I do</p>
+          {/* What I do */}
+          <div className="lg:col-span-5 space-y-4">
+            <h3 className="text-lg font-semibold text-[var(--foreground)]">What I do</h3>
             <div className="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
               {services.map((service, i) => (
                 <button
@@ -166,58 +151,60 @@ export function HomePage({ onNavigate }: HomePageProps) {
               ))}
             </div>
           </div>
-        </div>
 
-        {/* Toolkit from CV */}
-        <div className="mt-16 pt-12 border-t border-[var(--line)] space-y-8">
-          <div>
-            <p className="text-xs font-medium text-[var(--muted)]">04. Skills &amp; Certifications</p>
-            <h3 className="text-xl font-semibold text-[var(--foreground)] mt-1">
-              Ideas into interfaces
-            </h3>
-          </div>
+          {/* Skills & Certifications */}
+          <div className="lg:col-span-7 space-y-10">
+            <div className="space-y-3">
+              <h3 className="text-lg font-semibold text-[var(--foreground)]">Technical skills</h3>
+              <p className="font-mono text-xs md:text-sm leading-[1.95] text-[var(--muted)]">
+                {technicalSkills.join(' · ')}
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
-            <span className="lg:col-span-3 text-xs font-medium text-[var(--foreground)]">
-              Technical Skills
-            </span>
-            <p className="lg:col-span-9 font-mono text-xs md:text-sm leading-[2] text-[var(--muted)]">
-              {technicalSkills.join(' · ')}
-            </p>
-          </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-[var(--line)]">
+              <div className="space-y-2">
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">Non-technical</h3>
+                <p className="text-sm leading-relaxed text-[var(--muted)]">
+                  {nonTechnicalSkills.join(' · ')}
+                </p>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">Interests</h3>
+                <p className="text-sm leading-relaxed text-[var(--muted)]">{interests.join(' · ')}</p>
+              </div>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline pt-6 border-t border-[var(--line)]">
-            <span className="lg:col-span-3 text-xs font-medium text-[var(--foreground)]">
-              Non-Technical Skills
-            </span>
-            <p className="lg:col-span-9 text-sm leading-[1.9] text-[var(--muted)]">
-              {nonTechnicalSkills.join(' · ')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline pt-6 border-t border-[var(--line)]">
-            <span className="lg:col-span-3 text-xs font-medium text-[var(--foreground)]">
-              Certifications
-            </span>
-            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {certifications.map((cert) => (
-                <div key={`${cert.issuer}-${cert.title}`} className="space-y-1">
-                  <p className="text-sm font-medium text-[var(--foreground)]">{cert.title}</p>
-                  <p className="text-xs text-[var(--muted)]">
-                    {cert.issuer} · <span className="font-mono">{cert.issued}</span>
-                  </p>
-                </div>
-              ))}
+            <div className="space-y-3 pt-6 border-t border-[var(--line)]">
+              <h3 className="text-sm font-semibold text-[var(--foreground)]">Certifications</h3>
+              <div className="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+                {certifications.map((cert) => (
+                  <div
+                    key={`${cert.issuer}-${cert.title}`}
+                    className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-sm"
+                  >
+                    <div>
+                      <span className="font-medium text-[var(--foreground)]">{cert.title}</span>
+                      <span className="mx-2 text-[var(--muted)]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="text-[var(--muted)]">{cert.issuer}</span>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--muted)] whitespace-nowrap">
+                      {cert.issued}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Work History from CV */}
-      <section className="py-16 md:py-24 border-b border-[var(--line)]">
+      {/* Work History */}
+      <section className="pt-16 md:pt-20 border-t border-[var(--line)]">
         <SectionHeading
-          eyebrow="05. Past work"
-          title="My work history"
+          eyebrow="03. Experience"
+          title="Work history"
           description="Experience across AI automation, SEO & growth engineering, frontend mentorship, and open-source development."
         />
 
@@ -230,29 +217,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   type="button"
                   aria-expanded={isExpanded}
                   onClick={() => setExpandedRole(isExpanded ? null : idx)}
-                  className="w-full grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline text-left cursor-pointer group"
+                  className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left cursor-pointer group"
                 >
-                  <div className="sm:col-span-4 font-medium text-base text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
-                    {job.jobtitle}
+                  <div>
+                    <span className="font-medium text-base text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                      {job.jobtitle}
+                    </span>
+                    <span className="block text-sm text-[var(--muted)] mt-0.5">
+                      {job.where}, {job.location}
+                    </span>
                   </div>
-                  <div className="sm:col-span-4 text-sm text-[var(--muted)]">
-                    {job.where}, {job.location}
-                  </div>
-                  <div className="sm:col-span-4 flex items-center justify-between sm:justify-end gap-3 font-mono text-xs text-[var(--muted)]">
+
+                  <div className="flex items-center gap-4 font-mono text-xs text-[var(--muted)] shrink-0">
                     <span>{job.date}</span>
                     {isExpanded ? (
-                      <Minus className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                      <Minus className="w-4 h-4 text-[var(--accent)]" />
                     ) : (
-                      <Plus className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" />
+                      <Plus className="w-4 h-4 text-[var(--muted)]" />
                     )}
                   </div>
                 </button>
 
                 {isExpanded && (
-                  <ul className="mt-4 space-y-2 pl-0 sm:pl-4 text-sm leading-relaxed text-[var(--muted)] max-w-[72ch]">
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--muted)] max-w-[72ch]">
                     {job.highlights.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
-                        <span className="text-[var(--accent)] font-mono text-xs mt-1" aria-hidden="true">
+                        <span className="text-[var(--accent)] font-mono mt-0.5" aria-hidden="true">
                           —
                         </span>
                         <span>{bullet}</span>
@@ -267,74 +257,58 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Journal & FAQs */}
-      <section className="py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <p className="text-xs font-medium text-[var(--muted)]">06. Articles</p>
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--foreground)]">
-              Thoughts &amp; threads
-            </h2>
-            <div className="p-6 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-3">
-              <p className="text-base font-semibold text-[var(--foreground)]">
-                Good things take a little thought.
-              </p>
-              <p className="text-sm leading-relaxed text-[var(--muted)]">
-                The journal is just getting started. Notes on code, curiosity, and the web are on
-                their way.
-              </p>
-              <div className="pt-1 flex items-center gap-5">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('blog')}
-                  className="text-xs font-medium text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 cursor-pointer"
-                >
-                  View journal
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="text-xs font-medium text-[var(--muted)] hover:text-[var(--foreground)] underline underline-offset-4 cursor-pointer"
-                >
-                  Start a conversation
-                </button>
-              </div>
-            </div>
-          </div>
+      <section className="pt-16 md:pt-20 border-t border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-5 space-y-4">
+          <p className="text-xs font-medium text-[var(--muted)]">04. Journal</p>
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--foreground)]">
+            Good things take a little thought.
+          </h2>
+          <p className="text-sm md:text-[15px] leading-relaxed text-[var(--muted)]">
+            The journal is just getting started. Notes on code, curiosity, and the web are on their
+            way.
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigate('blog')}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] underline underline-offset-4 transition-colors cursor-pointer pt-1"
+          >
+            <span>Open journal</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
+        </div>
 
-          <div className="lg:col-span-7 space-y-5">
-            <div>
-              <p className="text-xs font-medium text-[var(--muted)]">07. FAQs</p>
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--foreground)] mt-2">
-                A few things to know
-              </h2>
-              <p className="text-sm text-[var(--muted)] mt-1">{contactConfig.description}</p>
-            </div>
+        <div className="lg:col-span-7 space-y-4">
+          <p className="text-xs font-medium text-[var(--muted)]">FAQs</p>
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--foreground)]">
+            A few things to know
+          </h2>
 
-            <div className="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
-              {faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={faq.q}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <span className="text-sm font-medium text-[var(--foreground)]">{faq.q}</span>
-                      {isOpen ? (
-                        <Minus className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                      ) : (
-                        <Plus className="w-4 h-4 text-[var(--muted)] shrink-0" />
-                      )}
-                    </button>
-                    {isOpen && (
-                      <p className="pb-4 text-sm leading-relaxed text-[var(--muted)]">{faq.a}</p>
+          <div className="divide-y divide-[var(--line)] border-t border-b border-[var(--line)] pt-2">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.q}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  >
+                    <span className="text-sm md:text-base font-medium text-[var(--foreground)]">
+                      {faq.q}
+                    </span>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-[var(--muted)] shrink-0" />
                     )}
-                  </div>
-                );
-              })}
-            </div>
+                  </button>
+                  {isOpen && (
+                    <p className="pb-4 text-sm leading-relaxed text-[var(--muted)]">{faq.a}</p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
