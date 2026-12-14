@@ -65,7 +65,9 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--muted)]">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-[var(--foreground)]">John Okorie</span>
+            <span className="font-semibold tracking-wide uppercase text-[var(--foreground)]">
+              JOHN OKORIE
+            </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono">© {new Date().getUTCFullYear()}</span>
           </div>

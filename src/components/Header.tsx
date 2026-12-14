@@ -42,9 +42,9 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
               onNavigate('home');
             }}
             aria-label="John Okorie — home"
-            className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-base font-bold tracking-tight text-[var(--foreground)] hover:border-[var(--foreground)] transition-colors whitespace-nowrap shrink-0"
+            className="text-sm font-semibold tracking-wide uppercase text-[var(--foreground)] whitespace-nowrap shrink-0"
           >
-            J
+            JOHN OKORIE
           </a>
 
           <nav aria-label="Main navigation" className="hidden md:flex items-center gap-8">
@@ -105,9 +105,9 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
                 onNavigate('home');
               }}
               aria-label="John Okorie — home"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-base font-bold tracking-tight text-[var(--foreground)] cursor-pointer"
+              className="text-sm font-semibold tracking-wide uppercase text-[var(--foreground)] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              J
+              JOHN OKORIE
             </button>
             <button
               type="button"
